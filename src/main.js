@@ -1635,7 +1635,15 @@ function renderInicioCard(obra) {
   return `
     <article class="obra-card" style="border-radius:14px; overflow:hidden;">
       <div class="card-media" onclick="abrirModalResenasObra(${obra.id_obra})" title="Ver reseñas de ${obra.titulo}" style="position:relative; aspect-ratio:2/3; background:#131B2E; overflow:hidden; cursor:pointer;">
-        <img src="${obra.poster_url}" alt="${obra.titulo}" onerror="this.src='assets/images/placeholder-poster.svg'" style="width:100%; height:100%; object-fit:cover;">
+        <img
+                src="${obra.poster_url}"
+                alt="${obra.titulo}"
+                referrerpolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null; this.src='assets/images/placeholder-poster.svg';"
+                style="width:100%; height:100%; object-fit:cover;"
+              >
         <span style="position:absolute; top:12px; left:12px; background:rgba(11,16,32,0.85); color:#F8FAFC; font-size:11px; font-weight:700; padding:4px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.2);">
           ${obra.clasificacion}
         </span>
