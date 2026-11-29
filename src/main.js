@@ -332,6 +332,7 @@ function crearPosterUrl(titulo, colorHex) {
   return `https://placehold.co/400x600/${colorHex}/F2C230/png?text=${texto}&font=montserrat`;
 }
 
+
 const OBRAS_INICIALES = [
   {
     id_obra: 1,
@@ -348,7 +349,7 @@ const OBRAS_INICIALES = [
     dramaturgo: 'Sofía Morales',
     anio_estreno: 2024,
     clasificacion: '+14',
-    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROJn9F1hajqbPUfsKRhtJRUR6x1OgW7lhM2eQV9ynVj7jaNmSFJZy_ias&s=10',
+    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvRO0sdEnfWEiHqO4bHyaguh5hGOpJn05ziLCE767Cmw&s=10',
     video_url: 'https://drive.google.com/file/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy/preview',
     video_drive_url: 'https://drive.google.com/file/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy/view?usp=drive_link',
     es_destacada: true,
@@ -370,7 +371,7 @@ const OBRAS_INICIALES = [
     dramaturgo: 'Molière (Adaptación paceña)',
     anio_estreno: 2025,
     clasificacion: 'TP',
-    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwqr-Hf861P42n4iXEaLLeA8MAgwvAEImKa2dodDsjh3FQVIQuuFr84-M&s=10',
+    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4SuRpqjrwOgF9rsM8EdPyNYshGp3d6dt-A-XYdZiAXQ&s=10',
     video_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     es_destacada: false,
     veces_interpretada: 12,
@@ -412,7 +413,7 @@ const OBRAS_INICIALES = [
     dramaturgo: 'Federico García Lorca',
     anio_estreno: 2023,
     clasificacion: '+14',
-    poster_url:'https://www.loqueleo.com/co/uploads/2025/12/9786287672864.jpg',
+    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjmwbeIZcNFvtBSCZKUsZs64hGL-Nj5-cPKJKGOETrtg&s=10',
     video_url: 'https://drive.google.com/file/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy/preview',
     video_drive_url: 'https://drive.google.com/file/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy/view?usp=drive_link',
     es_destacada: true,
@@ -434,7 +435,7 @@ const OBRAS_INICIALES = [
     dramaturgo: 'William Shakespeare',
     anio_estreno: 2026,
     clasificacion: 'TP',
-    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuud3E2reMjnWSLLfM6HptR0s1u7WcsnjqTZ1Ul2zBEA&s=10',
+    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReIzrX-SSNJ8haEAYVz3d1QLs98M1FWdWJ3SuG8Ldk6g&s=10',
     video_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     es_destacada: false,
     veces_interpretada: 12,
@@ -477,7 +478,7 @@ const OBRAS_INICIALES = [
     dramaturgo: 'Victor Hugo / Boublil',
     anio_estreno: 2026,
     clasificacion: '+12',
-    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_lnpiJ9bd-DALWc_zjQ-RYtX_p3_CiLaSrNVgQuwcf6lgW_Z3sTm86HQ&s=10',
+    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiqjV_xx9MRiF_e4zl4kDHiDfvseYMySqij7kUXX7mYQ&s=10',
     video_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     es_destacada: false,
     veces_interpretada: 12,
@@ -498,13 +499,14 @@ const OBRAS_INICIALES = [
     dramaturgo: 'Javier Soria',
     anio_estreno: 2026,
     clasificacion: 'TP',
-    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvRi1DS_nv7Hib3MRYyCwZaXP5VXuZh1-8gsr8I58XYUmXrwImtTVO9EG3&s=10',
+    poster_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbLKzbHzbr4Em_P0w9obkp6uH0QmiWfdh1aLT2L8hjlA&s=10',
     video_url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     es_destacada: false,
     veces_interpretada: 12,
     veces_emitida: 12
   }
 ];
+
 
 /* ═══════════════════════════════════════════════════════════════════════════
    GESTIÓN DE OBRAS · Lectura, guardado y eliminación en cascada
