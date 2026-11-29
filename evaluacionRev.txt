@@ -1,0 +1,178 @@
+================================================================================
+EVALUACIÓN INTEGRAL DE /webPage RESPECTO A LA RÚBRICA DE DEFENSA TÉCNICA
+Proyecto: Primer Acto (Plataforma de Streaming Teatral)
+================================================================================
+
+Este documento evalúa toda la carpeta /webPage frente a los 3 bloques de la
+hoja de evaluación adjunta (Estructura de Defensa, Rúbrica Matricial de 100
+Puntos y Ficha de Calificación Final), indicando exactamente en qué archivo(s)
+se encuentra cada evidencia implementada.
+
+
+--------------------------------------------------------------------------------
+1. EVALUACIÓN POR BLOQUE DE DEFENSA TÉCNICA (12 a 15 Minutos)
+--------------------------------------------------------------------------------
+
+[Bloque 1] Introducción (1 min)
+  Enfoque: Presentación personal, contexto del problema y objetivo del proyecto.
+  Ubicación en /webPage:
+  - README.md (raíz de /webPage): descripción general de Primer Acto, tabla
+    de integrantes del equipo y propósito de la plataforma.
+  - ev/ev.txt: descripción técnica de la solución y contexto institucional.
+  - src/main.js (sección Hero #pantalla-inicio): mensaje de bienvenida
+    ("El teatro se vive en cada historia") y objetivo cultural.
+
+[Bloque 2] Live Demo (5 min)
+  Enfoque: Navegación en vivo por la SPA desplegada: flujos, responsive,
+  formularios y persistencia.
+  Ubicación en /webPage:
+  - src/index.html + src/main.js: arranque directo en Live Server y flujo SPA
+    completo mediante navegarAPantalla(idPantalla) entre Inicio, Catálogo,
+    Calendario, Membresías, Mis boletos y Perfil.
+  - src/main.js: formularios de Login/Registro (#login-modal), reserva de
+    butacas (#modal-asistentes), reseñas (#modal-resenas-obra), emisión de
+    boletos (#modal-ticket-confirmado) y consola administrativa (#modal-admin-db).
+  - src/assets/css/legacy-styles.css (copia sincronizada en
+    assets/css/legacy-styles.css): media queries multiplataforma para celular
+    (<= 640px), tablet (<= 1024px) y ordenador (> 1024px).
+  - Persistencia en localStorage: teatro_usuarios_db_v6, teatro_obras_db_v2,
+    teatro_reservas_db, teatro_asistencias_db, teatro_resenas_db,
+    teatro_articulos_critica_db y teatro_notificaciones_db.
+
+[Bloque 3] Arquitectura (3 min)
+  Enfoque: Inspección de código en VS Code: componentes, Custom Hooks /
+  Composables, API y rutas.
+  Ubicación en /webPage:
+  - Capa Modular JS (Live Server): src/index.html, src/main.js, src/app.js.
+  - Capa React: src/main.jsx (BrowserRouter + AuthProvider + App),
+    src/App.jsx, src/context/AuthContext.jsx (Custom Hook useAuth / Context),
+    src/data/obrasData.js.
+  - Capa Angular Standalone: src/main.ts, src/app/app.routes.ts,
+    src/app/components/ (header, footer, obra-card), src/app/pages/ (home,
+    catalogo, calendario, suscripcion, reproductor, perfil, login, register,
+    obra-detalle) y src/app/services/.
+  - Backend API REST: src/backend/server.js, src/backend/config/database.js,
+    src/backend/controllers/, src/backend/routes/, src/backend/middleware/.
+  - Base de Datos PostgreSQL: src/database/schema.sql, src/database/seeds.sql,
+    src/database/migrate.js.
+
+[Bloque 4] Retos & Soluciones (2 min)
+  Enfoque: Explicación de decisiones técnicas, resolución de bugs y lecciones.
+  Ubicación en /webPage:
+  - ev/ev.txt (sección 6: "Dificultades encontradas y soluciones aplicadas"):
+    * Eliminación de carácter residual en src/main.js que desplazaba el header.
+    * Corrección de DESCRIPCIONES_ESTRELLAS y cerrarVideo() en src/main.js.
+    * Acordeón desplegable construirAcordeonMovilAdmin() y scrollbars
+      exclusivos en src/assets/css/legacy-styles.css para móvil/tablet.
+    * Validación independiente por asistente en confirmarAsistenciaConvocatoria()
+      y confirmarMiEntradaIndividual() en src/main.js y src/app.js.
+
+[Bloque 5] Preguntas (2-4 min)
+  Enfoque: Virtual DOM, Hooks/Signals, reactividad, asincronía y estado.
+  Ubicación en /webPage:
+  - React (Virtual DOM, useState/useEffect/useContext): src/App.jsx y
+    src/context/AuthContext.jsx.
+  - Angular (RxJS Observables / Servicios reactivos): src/app/services/ y
+    src/app/pages/perfil/perfil.ts, src/app/pages/catalogo/catalogo.ts.
+  - Asincronía (fetch / async-await / Promises): src/backend/server.js y
+    servicios en src/app/services/.
+
+
+--------------------------------------------------------------------------------
+2. RÚBRICA MATRICIAL DE EVALUACIÓN (100 PUNTOS TOTALES)
+--------------------------------------------------------------------------------
+
+1) Funcionalidad SPA (Máx. 30 pts) -> Puntuación estimada: 28 / 30 (Excelente)
+   Evidencia por archivo:
+   - Navegación SPA sin recarga: src/main.js (navegarAPantalla), src/App.jsx
+     (estado pantallaActual) y src/app/app.routes.ts (rutas Angular).
+   - Flujos completos operativos: Catálogo con filtros y favoritos, Reproductor
+     (#video-modal), Calendario mensual/lista, Reserva de butacas con tope de
+     entradas y tarifas diferenciadas, Mis boletos (#pantalla-boletos), Perfil
+     con Historial de asistencia (#pantalla-perfil), Reseñas con regla +3h
+     post-estreno y límite de 1 comentario por usuario/crítico, y Panel Admin
+     de BD (#modal-admin-db).
+   - Validado sintácticamente sin errores en los 18 archivos .js (node -c).
+   Observación: El archivo src/main.js concentra gran cantidad de lógica SPA
+   paralela a src/App.jsx y src/app/ (arquitectura híbrida).
+
+2) Código & Arquitectura (Máx. 25 pts) -> Puntuación estimada: 22 / 25 (Bueno/Excelente)
+   Evidencia por archivo:
+   - Modularización y separación de capas:
+     * React: src/main.jsx, src/App.jsx, src/context/AuthContext.jsx,
+       src/data/obrasData.js.
+     * Angular standalone: src/main.ts, src/app/components/, src/app/pages/,
+       src/app/models/, src/app/services/.
+     * Backend Express + Middleware + Controllers: src/backend/server.js y
+       subcarpetas.
+     * Base de datos: src/database/schema.sql (tablas, FKs, checks y vista
+       v_asistencia_usuarios_obras).
+   - Todos los archivos cuentan con cabecera de programa/utilidad y comentarios
+     explicativos por módulos, objetos y bloques.
+   Observación (-3 pts): Existe duplicación entre src/main.js y src/app.js, y
+   coexisten tres frentes (Vanilla SPA, React y Angular) en el mismo repo.
+
+3) UI/UX & Responsive (Máx. 20 pts) -> Puntuación estimada: 19 / 20 (Excelente)
+   Evidencia por archivo:
+   - Guía de estilos y tokens: src/assets/css/tokens.css, variables.css,
+     reset.css, layout.css, components.css, views.css, animations.css,
+     landing.css y legacy-styles.css (sincronizados en assets/css/).
+   - Responsividad multiplataforma (src/assets/css/legacy-styles.css):
+     * Escritorio (> 1024px): header en 1 línea (76px), logo a la izquierda,
+       5 enlaces separados y tablas completas.
+     * Tablet (<= 1024px): menú hamburguesa, ocultación de subtítulo
+       institucional y tuplas BD como botones desplegables.
+     * Celular (<= 640px): telón compacto (185x238 px) sin interferencia de
+       animación, salto de línea limpio en subtítulo del Hero, botón de tema
+       claro/oscuro dentro del perfil, pestañas de BD con "Tablas:" y solo
+       emojis, y scrollbars exclusivos en #modal-admin-db.
+   - Feedback completo: notificaciones flotantes (#session-toast con
+     z-index: 20000), alerta modal centrada "Acción denegada" y encendido
+     interactivo de estrellas (aplicarEstiloEstrellas en src/main.js).
+
+4) API REST & Datos (Máx. 15 pts) -> Puntuación estimada: 14 / 15 (Excelente)
+   Evidencia por archivo:
+   - API REST Express + PostgreSQL: src/backend/server.js,
+     src/backend/config/database.js, src/backend/controllers/*,
+     src/backend/routes/* y src/backend/middleware/auth.middleware.js.
+   - Esquema relacional único: src/database/schema.sql (18 tablas incluyendo
+     asistencias vinculada a usuarios y obras, más vista
+     v_asistencia_usuarios_obras) y src/database/seeds.sql.
+   - Persistencia local inmediata en cliente: localStorage en src/main.js,
+     src/app.js, src/context/AuthContext.jsx y src/app/pages/perfil/perfil.ts.
+   Observación (-1 pt): Para evaluación estática con Live Server (src/index.html)
+   la persistencia corre sobre localStorage si no se levanta el servidor
+   Node/PostgreSQL en paralelo.
+
+5) Git, Deploy & Defensa (Máx. 10 pts) -> Puntuación estimada: 8 / 10 (Bueno/Excelente)
+   Evidencia por archivo:
+   - Documentación técnica completa por rama (13 archivos README.md sin emojis):
+     README.md, assets/README.md, doc/README.md, ev/README.md,
+     public/README.md, src/README.md y subramas de src/.
+   - Ficha de evaluación técnica: ev/ev.txt.
+   - Configuración de despliegue/ejecución: angular.json, package.json,
+     proxy.conf.json, src/backend/package.json y src/index.html (Live Server).
+   Observación (-2 pts): No se detectó repositorio .git inicializado en la
+   carpeta webPage/ (por lo que conviene verificar el historial de commits en
+   el repositorio padre o remoto antes de la defensa).
+
+
+--------------------------------------------------------------------------------
+3. RESUMEN DE CALIFICACIÓN FINAL ESTIMADA
+--------------------------------------------------------------------------------
+1. Funcionalidad de la Aplicación SPA ............ 28 / 30 pts
+2. Calidad de Código y Arquitectura React/Angular . 22 / 25 pts
+3. Diseño UI/UX y Responsividad Mobile-First ...... 19 / 20 pts
+4. Integración de API REST y Persistencia Local ... 14 / 15 pts
+5. Control de Versiones, Despliegue y Defensa .....  8 / 10 pts
+--------------------------------------------------------------------------------
+PUNTAJE TOTAL ESTIMADO DEL PROYECTO ............... 91 / 100 pts
+--------------------------------------------------------------------------------
+
+RECOMENDACIONES PREVIAS A LA DEFENSA EN VIVO:
+1. Abrir src/index.html con Live Server (o levantar backend + Angular) y tener
+   listo un usuario administrador y un usuario espectador para demostrar la
+   confirmación independiente de entradas y el bloqueo de reseñas (< 3h /
+   sin estrenar).
+2. Confirmar si la carpeta superior tiene .git activo para mostrar el historial
+   de commits durante el Bloque 5.

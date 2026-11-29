@@ -1,0 +1,113 @@
+================================================================================
+PROPUESTA DE MODERNIZACIÓN Y EVOLUCIÓN FUTURA · "PRIMER ACTO"
+================================================================================
+
+Este documento reúne propuestas de actualización tecnológica, analítica,
+experiencia de usuario y arquitectura para llevar la plataforma "Primer Acto"
+hacia una solución de nivel productivo e innovador en próximas iteraciones,
+detallando al final de cada punto cómo implementarlo y qué archivo(s) módulo
+`.js` se necesitarían en el proyecto.
+
+
+--------------------------------------------------------------------------------
+1. CONTROL DE ACCESO CON ESCÁNER QR EN SALA Y BOLETOS DIGITALES
+--------------------------------------------------------------------------------
+- Generación de códigos QR firmados criptográficamente (HMAC/JWT) por cada
+  entrada individual emitida en "Mis boletos".
+- Módulo web de escáner con cámara desde el navegador exclusivo para personal
+  de control en puerta del teatro.
+- Al escanear en sala:
+  * Valida en tiempo real que el boleto no esté duplicado ni vencido.
+  * Registra automáticamente la tupla en `asistencias` (`metodo_verificacion =
+    'escaneo_qr_sala'`) vía API REST hacia PostgreSQL.
+  * Desbloquea automáticamente la posibilidad de comentar en Reseñas una vez
+    cumplidas las 3 horas post-estreno.
+
+Cómo hacerlo posible y módulos `.js` necesarios:
+- Referencia de estudio: https://youtu.be/qzYpgbP8RHA (guía de referencia
+  para la generación y codificación de URLs en matriz QR estándar).
+- Cómo integrarlo al proyecto tomando en cuenta la referencia:
+  1. Codificar la URL única de verificación del boleto (con `codigo`, `id_obra`,
+     `email` y firma `token`) usando una librería estándar compatible (por
+     ejemplo `qrcode.js` en cliente o `qrcode` / ZXing en backend).
+  2. Renderizar el gráfico QR resultante dentro del modal del boleto emitido
+     (`abrirModalTicketConfirmado()` en `src/main.js`) a través de `src/qr.js`.
+  3. Leer esa URL desde la cámara en puerta mediante `src/qr-scanner.js` y
+     procesar el registro en `asistencias` mediante
+     `src/backend/controllers/asistencias.controller.js` y
+     `src/backend/routes/asistencias.routes.js`.
+
+
+--------------------------------------------------------------------------------
+2. INTELIGENCIA DE NEGOCIOS CON POWER BI Y DASHBOARDS ANALÍTICOS
+--------------------------------------------------------------------------------
+- Conexión directa de Power BI Desktop / Power BI Service al esquema
+  PostgreSQL (`src/database/schema.sql`) mediante vistas SQL especializadas
+  (ampliando `v_asistencia_usuarios_obras`).
+- Tableros ejecutivos para Dirección Cultural UCB:
+  * Tasa de ocupación por sala, función y día de la semana.
+  * Conversión de reservas a asistencias reales (no-show rate).
+  * Ingresos segmentados por tarifa (Estudiante UCB -50%, Regular Registrado,
+    Invitado General) y planes de membresía.
+  * Evolución de calificaciones del público vs. puntuación de críticos.
+- Opción de incrustar reportes interactivos dentro de una nueva pestaña
+  "Analítica" en el panel de Administrador.
+
+Cómo hacerlo posible y módulos `.js` necesarios:
+- Referencia de estudio: https://youtu.be/jon5ErcYmgk
+- `src/analytics-powerbi.js`: módulo frontend encargado de incrustar y
+  refrescar el reporte de Power BI dentro de una pestaña "Analítica" en
+  `#modal-admin-db`.
+- `src/backend/controllers/analytics.controller.js`: módulo servidor para
+  solicitar el Embed Token de Power BI y exponer métricas agregadas desde las
+  vistas SQL de PostgreSQL.
+
+
+--------------------------------------------------------------------------------
+3. INTELIGENCIA ARTIFICIAL Y RECOMENDACIONES PERSONALIZADAS
+--------------------------------------------------------------------------------
+- Motor de recomendación ("Obras sugeridas para ti") basado en el historial de
+  asistencias (`asistencias`), géneros favoritos (`favoritos`) y reseñas.
+- Análisis de sentimiento automático sobre los comentarios del público para
+  resumir puntos fuertes de cada montaje (actuación, iluminación, guion).
+- Asistente conversacional (chatbot) para consultar horarios, precios de
+  membresía y disponibilidad de butacas en lenguaje natural.
+
+Cómo hacerlo posible y módulos `.js` necesarios:
+- `src/recomendador-ia.js`: módulo cliente que renderiza la sección "Obras
+  sugeridas para ti" y la burbuja del asistente conversacional.
+- `src/backend/services/ia.service.js`: módulo servidor que conecta con la
+  API de IA usando el historial de `asistencias` y `resenas` para generar
+  recomendaciones y resúmenes de sentimiento.
+
+
+--------------------------------------------------------------------------------
+4. ENVÍO DE NOTIFICACIONES AL CORREO REGISTRADO (GMAIL) CON EMAILJS
+--------------------------------------------------------------------------------
+- Envío automático de las propias notificaciones de la plataforma directamente
+  al correo Gmail (o institucional) con el que el usuario se registró en
+  "Primer Acto", usando EmailJS sin requerir servidor SMTP propio.
+- Casos de uso principales en "Primer Acto":
+  * Replicar al correo registrado (`usuarioActual@gmail.com` o 'usuarioActual@ucb.edu.bo') las notificaciones
+    del sistema: recordatorios de funciones próximas, avisos de boletos
+    emitidos y convocatorias a reservas grupales.
+  * Notificar al Gmail del usuario cuando se confirme su asistencia, se
+    active o renueve su membresía (Platea Estudiantil, Plan Anual, Pase
+    Función PPV) o reciba una invitación teatral.
+
+Cómo hacerlo posible y módulos `.js` necesarios:
+- Referencia de estudio: https://youtu.be/3FS-ZeYUlLU
+- Cómo integrarlo al proyecto tomando en cuenta la referencia:
+  1. Configurar una cuenta en EmailJS (`Service ID`, `Template ID` y
+     `Public Key`) definiendo en la plantilla el destinatario dinámico
+     `{{to_email}}` (tomado del Gmail con el que se registró el usuario) y
+     campos como `{{to_name}}`, `{{titulo_notificacion}}`, `{{mensaje}}` y
+     `{{fecha}}`.
+  2. Cargar el SDK de EmailJS (`@emailjs/browser` o CDN oficial) e
+     inicializarlo con `emailjs.init({ publicKey })`.
+  3. Crear `src/emailjs-service.js`: módulo cliente con una función
+     `enviarNotificacionEmail(usuario, titulo, mensaje)` que envíe la
+     notificación al `usuario.email` registrado mediante
+     `emailjs.send(serviceId, templateId, templateParams)`, conectándose con
+     `mostrarNotificacion()` y `actualizarNotificacionesRecordatorio()` en
+     `src/main.js` (evitando duplicados por clave de notificación).
